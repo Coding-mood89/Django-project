@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.name }} - Details</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Online Courses</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container mt-5">
+        <!-- Course Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-4">{{ course.name }}</h1>
+                <p class="lead">{{ course.description }}</p>
+            </div>
+        </div>
+
+        <!-- Lessons Section -->
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-3">Lessons</h3>
+                <div class="list-group">
+                    <!-- Django Template Loop for Lessons -->
+                    {% for lesson in course.lesson_set.all %}
+                        <div class="list-group-item list-group-item-action flex-column align-items-start mb-2">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Lesson {{ forloop.counter }}: {{ lesson.title }}</h5>
+                            </div>
+                            <p class="mb-1">{{ lesson.content }}</p>
+                        </div>
+                    {% empty %}
+                        <!-- Fallback if there are no lessons -->
+                        <div class="alert alert-info" role="alert">
+                            No lessons available for this course yet.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons (e.g., Start Exam) -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <a href="{% url 'onlinecourse:index' %}" class="btn btn-secondary">Back to Courses</a>
+                <!-- If you have an exam URL, you can add it here -->
+                <!-- <a href="#" class="btn btn-primary">Start Exam</a> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
